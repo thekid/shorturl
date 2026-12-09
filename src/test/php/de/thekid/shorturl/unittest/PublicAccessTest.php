@@ -26,7 +26,7 @@ class PublicAccessTest extends ApiTest<PublicAccess> {
   public function create() {
     Assert::equals(
       [201 => '/da4ad12'],
-      $this->test(fn($fixture) => $fixture->create(new URL('https://added.example.com/'))),
+      $this->test(fn($fixture) => $fixture->create('https://added.example.com/')),
     );
   }
 
@@ -34,7 +34,7 @@ class PublicAccessTest extends ApiTest<PublicAccess> {
   public function create_given_existing_url_redirects($url) {
     Assert::equals(
       [302 => '/e8762e2'],
-      $this->test(fn($fixture) => $fixture->create(new URL($url))),
+      $this->test(fn($fixture) => $fixture->create($url)),
     );
   }
 
@@ -42,7 +42,7 @@ class PublicAccessTest extends ApiTest<PublicAccess> {
   public function create_named($name) {
     Assert::equals(
       [201 => '/named'],
-      $this->test(fn($fixture) => $fixture->create(new URL('https://named.example.com/'), $name)),
+      $this->test(fn($fixture) => $fixture->create('https://named.example.com/', $name)),
     );
   }
 
@@ -50,7 +50,7 @@ class PublicAccessTest extends ApiTest<PublicAccess> {
   public function create_given_existing_name_yield_conflict($name) {
     Assert::equals(
       [409 => 'Name "test" already taken'],
-      $this->test(fn($fixture) => $fixture->create(new URL('https://another.example.com/'), $name)),
+      $this->test(fn($fixture) => $fixture->create('https://another.example.com/', $name)),
     );
   }
 }

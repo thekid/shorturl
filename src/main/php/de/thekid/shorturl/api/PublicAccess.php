@@ -45,8 +45,8 @@ class PublicAccess {
 
   /** Creates a new URL */
   #[Post('/')]
-  public function create(#[Param] URL $url, #[Param] string $name= null): Response {
-    $canonical= $url->getCanonicalURL();
+  public function create(#[Param] string $url, #[Param] ?string $name= null): Response {
+    $canonical= new URL($url)->getCanonicalURL();
     if (null === $name) {
       return $this->createWithId($canonical);
     } else {

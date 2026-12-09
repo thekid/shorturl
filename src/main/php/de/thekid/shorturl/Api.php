@@ -10,7 +10,7 @@ class Api extends Application {
   /** Routing */
   public function routes() {
     $injector= new Injector(new ConfiguredBindings($this->environment->properties('inject')));
-    $auth= new Basic('Administration', fn($user, $secret) => {
+    $auth= new Basic('Administration', fn($user, $secret) {
       return 'admin' === $user && $secret->equals($injector->get('string', 'admin-pass')) ? 'admin' : null;
     });
 
